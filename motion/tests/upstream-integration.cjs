@@ -14,9 +14,12 @@ const { StdioClientTransport } = motionRequire("@modelcontextprotocol/sdk/client
     const names = (await client.listTools()).tools.map(tool => tool.name);
     for (const name of ["run-script", "motion_scene_example", "motion_ae_inspect",
       "motion_ae_set_property", "motion_ae_set_expression", "motion_icons_search",
-      "motion_icons_import", "motion_ae_preview_frame"]) {
+      "motion_icons_import", "motion_ae_preview_frame", "motion_reference_view",
+      "motion_effect_guide", "motion_ae_add_effect"]) {
       assert(names.includes(name), "Missing tool: " + name);
     }
+    const guide = await client.callTool({name:"motion_effect_guide", arguments:{query:"glass"}});
+    assert(JSON.parse(guide.content[0].text).effects.length > 0);
     const result = await client.callTool({ name: "motion_scene_example", arguments: {} });
     assert.equal(JSON.parse(result.content[0].text).version, 1);
     console.log("Original and motion tools are available on one MCP connection.");

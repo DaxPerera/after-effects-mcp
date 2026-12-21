@@ -1,3 +1,5 @@
+[Optional REA integration](docs/rea-integration.md) connects software analysis with the motion workflow.
+
 ## Motion tools integration
 
 This repository also exposes the motion tools in `motion/mcp` through the same

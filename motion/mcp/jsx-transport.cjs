@@ -36,6 +36,7 @@ async function runJsx(input, folder, templateName) {
 }
 
 module.exports = {
+  effectJsx: (input, folder) => runJsx(input, folder, "add-effect.jsx"),
   previewJsx: (input, folder) => runJsx(input, folder, "preview-frame.jsx"),
   iconJsx: (input, folder) => runJsx(input, folder, "import-icon.jsx"),
   submitJsx: (input, folder) => runJsx(input, folder, "build-scene.jsx"),

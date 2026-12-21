@@ -1,3 +1,4 @@
+const { registerReferenceTools } = require("./reference-tools.cjs");
 const { randomUUID } = require("node:crypto");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -112,6 +113,7 @@ server.registerTool("motion_ae_set_expression", {
   return { ...result(edit), isError:edit.status === "error" };
 });
 registerIconTools(server, folder);
+registerReferenceTools(server, folder);
 server.registerTool("motion_ae_preview_frame", {
   description: "Render a PNG review frame from an identified open composition. Returns image content only after PNG decode succeeds. If submitted/rendering, poll motion_scene_status with its job ID. Does not save the project or change the render queue.",
   inputSchema: { compId:z.number().int().positive(), time:z.number().finite().nonnegative().default(0) },
