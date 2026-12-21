@@ -1,3 +1,30 @@
+## Motion tools integration
+
+This repository also exposes the motion tools in `motion/mcp` through the same
+MCP connection. The original bridge tools remain available.
+
+After the normal root installation, run `npm ci --prefix motion/mcp` and
+`npm run build`. Configure your MCP client to run `node` with the absolute path
+to `build/index.js`. The motion tools load from the repository checkout, so keep
+the `motion` directory alongside `build`.
+
+For live motion operations, keep After Effects open. The JSX route defaults to
+After Effects 2027 on Windows. Set `AE_MOTION_AFTERFX` to the full executable path
+for another installation, and enable script file access in After Effects.
+Use `motion_ae_inspect` first to identify the open project and layer properties.
+Scene submission supports `host: "jsx"` for direct execution or the included
+UXP queue panel for queued scenes. These tools do not open or save projects.
+
+The new tools create editable scenes, edit inspected properties and expressions,
+set smooth or hold keyframes, discover and import editable icons, and render PNG
+review frames. Expression validation samples one time. SVG import supports a
+subset of SVG geometry and rejects unsupported features. Icon licenses are in
+`motion/mcp/licenses`.
+
+Run `node --test motion/tests/icons.test.cjs` and
+`node motion/tests/queue-integration.cjs motion` for isolated checks. Live
+After Effects testing requires an installed host and an open test project.
+
 # 🎬 After Effects MCP Server
 
 ![Node.js](https://img.shields.io/badge/node-%3E=14.x-brightgreen.svg)

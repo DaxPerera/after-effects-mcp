@@ -1,0 +1,119 @@
+/*
+ * Colors. index.js adds the host's theme to <body> as a class: theme-darkest,
+ * theme-dark or theme-light.
+ *
+ * The first block is the default and is used by both dark themes. The second
+ * replaces it for the light theme. To tune one theme, add a rule for just that
+ * class, e.g. body.theme-darkest { --text-quiet: #dddddd; }
+ */
+:root {
+  --text: #f2f2f2;
+  --text-secondary: #dcdcdc;
+  --text-quiet: #cccccc;
+  --border: #a8a8a8;
+  --item: #a0d0ff;
+  --layer: #7ee787;
+  --group: #e0c8ff;
+  --error: #ffb3b3;
+  --warning: #ffc66d;
+}
+
+body.theme-light {
+  --text: #1a1a1a;
+  --text-secondary: #2e2e2e;
+  --text-quiet: #454545;
+  --border: #5e5e5e;
+  --item: #003d8f;
+  --layer: #0a4a1f;
+  --group: #4b2494;
+  --error: #8f0d1a;
+  --warning: #593b00;
+}
+
+body {
+  color: var(--text);
+  margin: 0;
+  padding: 0 16px;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  /* Stack the sections so the output box can take whatever height is left. */
+  display: flex;
+  flex-direction: column;
+}
+
+h4,
+p,
+footer {
+  flex-shrink: 0;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* Grows and shrinks with the panel. */
+#output-frame {
+  flex: 1 1 auto;
+  min-height: 120px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px;
+  overflow: auto;
+}
+
+#placeholder {
+  margin: 0;
+  text-align: center;
+}
+
+.tree-line {
+  white-space: pre;
+  font-family: monospace;
+}
+
+/* Colors by what the line describes. */
+.type-app,
+.type-project {
+  font-weight: bold;
+}
+
+.type-item {
+  color: var(--item);
+}
+
+.type-layer {
+  color: var(--layer);
+}
+
+.type-group {
+  color: var(--group);
+}
+
+/* The branch lines and the code that reads each line stay quiet. */
+.guide,
+.access {
+  color: var(--text-quiet);
+}
+
+/* Errors and warnings come last so they win over the colors above. */
+.error {
+  color: var(--error);
+}
+
+.warning {
+  color: var(--warning);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+footer > * {
+  margin: 5px;
+}
+
+#scene-json { display: block; width: 100%; min-height: 112px; margin: 4px 0 8px; }

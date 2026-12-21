@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <script src="main.js"></script>
+    <script src="scene-panel.js"></script>
+    <script src="scene-queue.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h4>Build Motion Scene</h4>
+    <label for="scene-json">Scene JSON</label>
+    <textarea id="scene-json" rows="6" aria-label="Scene JSON"></textarea>
+    <div>
+      <sp-button id="scene-example">Load Sample</sp-button>
+      <sp-button id="build-scene">Build Scene</sp-button>
+    </div>
+    <p id="scene-status" role="status">Paste a scene or load the sample.</p>
+    <h4>MCP Scene Queue</h4>
+    <sp-button id="queue-folder">Choose Queue Folder</sp-button>
+    <sp-button id="queue-process" disabled>Process Next Scene</sp-button>
+    <p id="queue-status" role="status">Choose the folder used by the local MCP server.</p>
+    <h4>Application Info</h4>
+    <p>
+      Explore app, project, items, layers, and nested properties. Names and
+      match names only; the project is not modified.
+    </p>
+    <p>
+      Output is limited to 500 entries and 50 levels deep. The dimmed text on
+      each line is the code that reads it.
+    </p>
+    <div id="output-frame">
+      <p id="placeholder">Open a project, then click Populate.</p>
+      <div
+        id="dom-output"
+        role="region"
+        aria-label="After Effects DOM Tree"
+      ></div>
+    </div>
+    <p id="status" role="status">Ready. Click Populate Application Info.</p>
+    <footer>
+      <sp-button id="btnPopulate">Populate Application Info</sp-button>
+      <sp-button id="clear-btn">Clear Application Info</sp-button>
+    </footer>
+  </body>
+</html>

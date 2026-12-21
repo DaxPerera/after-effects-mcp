@@ -6,6 +6,7 @@ import * as os from "os";
 import * as path from "path";
 import { z } from "zod";
 import { fileURLToPath } from 'url';
+import { createRequire } from "node:module";
 
 // Create an MCP server
 const server = new McpServer({
@@ -945,6 +946,11 @@ server.tool(
     }
   }
 );
+
+// Register the optional motion tools on the same MCP connection.
+const require = createRequire(import.meta.url);
+const { registerMotionTools } = require(path.join(__dirname, "..", "motion", "mcp", "server.cjs"));
+registerMotionTools(server);
 
 // Start the MCP server
 async function main() {
