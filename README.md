@@ -1,40 +1,50 @@
-[Optional REA integration](docs/rea-integration.md) connects software analysis with the motion workflow.
+# After Effects MCP
 
-[Stylize effects guide](motion/mcp/effects.md) and `motion_docs_search` provide
-short, sourced effect notes and a searchable index of Adobe's After Effects
-desktop documentation.
+This fork combines the original After Effects bridge with an editable motion graphics MCP, Adobe help search, icon libraries and REA tools.
 
-## Motion tools integration
+## Quick setup
 
-This repository also exposes the motion tools in `motion/mcp` through the same
-MCP connection. The original bridge tools remain available.
+Use Windows, After Effects and Node.js 24 with npm. From the repository root run
 
-Run `npm install` or `npm ci` at the repository root. This installs the motion
-tools, REA and its compatible Node runtime, then builds the server. Configure
-your MCP client to run `node` with the absolute path
-to `build/index.js`. The motion tools load from the repository checkout, so keep
-the `motion` directory alongside `build`.
+```powershell
+npm ci
+```
 
-For live motion operations, keep After Effects open. The JSX route defaults to
-After Effects 2027 on Windows. Set `AE_MOTION_AFTERFX` to the full executable path
-for another installation, and enable script file access in After Effects.
-Use `motion_ae_inspect` first to identify the open project and layer properties.
-Scene submission supports `host: "jsx"` for direct execution or the included
-UXP queue panel for queued scenes. These tools do not open or save projects.
+The install script installs the motion dependencies and builds the server. Configure your MCP client with the absolute path to `build/index.js`.
 
-The same MCP connection exposes `motion_rea_tools` and `motion_rea_call` for
-REA analysis. REA starts on the first REA request. Some analysis methods need
-separate native providers such as Ghidra. The new tools create editable scenes,
-edit inspected properties and expressions,
-set smooth or hold keyframes, discover and import editable icons, and render PNG
-review frames. Expression validation samples one time. SVG import supports a
-subset of SVG geometry and rejects unsupported features. Icon licenses are in
-`motion/mcp/licenses`.
+```json
+{
+  "mcpServers": {
+    "AfterEffectsMCP": {
+      "command": "node",
+      "args": ["C:\\path\\to\\after-effects-mcp\\build\\index.js"]
+    }
+  }
+}
+```
 
-Run `node --test motion/tests/icons.test.cjs` and
-`node motion/tests/queue-integration.cjs motion` for isolated checks. Live
-After Effects testing requires an installed host and an open test project.
+Keep After Effects open and enable **Allow Scripts to Write Files and Access Network** in scripting preferences. Call `motion_ae_inspect` with `{"section":"project"}` to verify the connection. For direct scene creation use `motion_scene_submit` with `host: "jsx"`. Set `AE_MOTION_AFTERFX` to the full AfterFX.exe path if the default 2027 installation path differs. Save the project in After Effects when ready.
 
+## Motion tools
+
+The motion integration creates editable scenes, edits supported properties and expressions, applies effects, controls easing, imports supported icons as shapes and renders PNG previews. The same connection exposes REA tools on demand. Some REA methods require native providers.
+
+- [Motion MCP usage](motion/mcp/README.md)
+- [Effect guidance](motion/mcp/effects.md)
+- [REA integration](docs/rea-integration.md)
+
+The original bridge and its setup instructions remain below. The motion JSX route needs no UXP panel. Live operations target the open project and do not open or save projects.
+
+## Checks
+
+```powershell
+node --test motion/tests/icons.test.cjs motion/tests/reference.test.cjs
+node motion/tests/queue-integration.cjs motion
+```
+
+Keep the `motion` directory alongside `build`. Live tests require After Effects and may change the open project.
+
+---
 # 🎬 After Effects MCP Server
 
 ![Node.js](https://img.shields.io/badge/node-%3E=14.x-brightgreen.svg)
