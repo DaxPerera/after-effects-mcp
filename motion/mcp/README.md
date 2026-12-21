@@ -1,5 +1,13 @@
 # Motion tools
 
+`motion_docs_search` searches a checked-in index of 206 articles linked from
+Adobe's After Effects desktop guide. `motion_stylize_effects` searches the
+15 first-party effects in [effects.md](effects.md), with intended use and AE
+27.0 match names. Verify the match name against the installed host. Refresh
+the index from the repository root with
+`python -m pip install -r scripts/requirements-docs.txt` and
+`python scripts/scrape-adobe-ae-docs.py`.
+
 These tools are registered by the root MCP server. Install everything with
 `npm install` or `npm ci` at the repository root. To run this server
 separately, use `node motion/mcp/server.cjs`.

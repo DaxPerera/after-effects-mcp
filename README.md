@@ -1,5 +1,9 @@
 [Optional REA integration](docs/rea-integration.md) connects software analysis with the motion workflow.
 
+[Stylize effects guide](motion/mcp/effects.md) and `motion_docs_search` provide
+short, sourced effect notes and a searchable index of Adobe's After Effects
+desktop documentation.
+
 ## Motion tools integration
 
 This repository also exposes the motion tools in `motion/mcp` through the same
