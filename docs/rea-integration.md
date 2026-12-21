@@ -1,29 +1,24 @@
 # Optional REA integration
 
 [REA](https://github.com/morluto/rea) is a separate MCP server for inspecting
-software and recordings. Connect both servers to the same agent so it can use
-REA evidence alongside the After Effects motion tools.
+software and recordings. The bundled REA server is reached through the After Effects MCP connection,
+so an agent can use its evidence alongside the motion tools.
 
-## Windows setup
+## Install
 
-REA 7.2.0 requires Node 22.23.4, 24.22.1 or a supported newer version.
-Install an isolated runtime from PowerShell in a trusted directory.
+Run `npm install` or `npm ci` from the repository root. The install step
+fetches the pinned REA package and a compatible Node runtime alongside the
+motion tools, then builds the existing server. Configure your MCP client for
+`build/index.js` as in the root README. The `motion_rea_status`,
+`motion_rea_tools` and `motion_rea_call` tools are available through that
+single server connection.
 
-~~~powershell
-$reaDir = Join-Path $HOME ".codex/tools/rea-runtime"
-npm install --prefix $reaDir --save-exact node@24.22.1 rea-agents@7.2.0
-$reaNode = Join-Path $reaDir "node_modules/node/bin/node.exe"
-$reaEntry = Join-Path $reaDir "node_modules/rea-agents/scripts/rea.mjs"
-& $reaNode $reaEntry mcp doctor
-codex mcp add rea -- $reaNode $reaEntry mcp
-~~~
-
-
-Restart the MCP client to discover the new server. For other clients, register
-the absolute paths to the same Node executable and REA entry script with the
-single argument `mcp`. See the [REA installation guide](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md)
-for other clients and optional analysis providers. REA's native decompilers
-may require separate installation and licenses.
+REA starts on the first REA request. Use `motion_rea_tools` to search the
+full REA tool catalog and read its input schemas, then `motion_rea_call` to
+call an exact tool. Software analysis beyond REA's basic capabilities may need
+an external engine such as Ghidra. See the
+[REA installation guide](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md)
+for provider requirements.
 
 ## Using the two servers
 

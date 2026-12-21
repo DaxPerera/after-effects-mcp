@@ -5,8 +5,9 @@
 This repository also exposes the motion tools in `motion/mcp` through the same
 MCP connection. The original bridge tools remain available.
 
-After the normal root installation, run `npm ci --prefix motion/mcp` and
-`npm run build`. Configure your MCP client to run `node` with the absolute path
+Run `npm install` or `npm ci` at the repository root. This installs the motion
+tools, REA and its compatible Node runtime, then builds the server. Configure
+your MCP client to run `node` with the absolute path
 to `build/index.js`. The motion tools load from the repository checkout, so keep
 the `motion` directory alongside `build`.
 
@@ -17,7 +18,10 @@ Use `motion_ae_inspect` first to identify the open project and layer properties.
 Scene submission supports `host: "jsx"` for direct execution or the included
 UXP queue panel for queued scenes. These tools do not open or save projects.
 
-The new tools create editable scenes, edit inspected properties and expressions,
+The same MCP connection exposes `motion_rea_tools` and `motion_rea_call` for
+REA analysis. REA starts on the first REA request. Some analysis methods need
+separate native providers such as Ghidra. The new tools create editable scenes,
+edit inspected properties and expressions,
 set smooth or hold keyframes, discover and import editable icons, and render PNG
 review frames. Expression validation samples one time. SVG import supports a
 subset of SVG geometry and rejects unsupported features. Icon licenses are in

@@ -1,7 +1,7 @@
 # Motion tools
 
-These tools are registered by the root MCP server. Install dependencies with
-`npm ci --prefix motion/mcp` from the repository root. To run this server
+These tools are registered by the root MCP server. Install everything with
+`npm install` or `npm ci` at the repository root. To run this server
 separately, use `node motion/mcp/server.cjs`.
 
 See the root README for setup and the available tool families. The JSX transport
@@ -16,3 +16,7 @@ validation checks one sample time.
 From the repository root, run `node --test motion/tests/icons.test.cjs`,
 `node motion/tests/queue-integration.cjs motion` and
 `node motion/tests/upstream-integration.cjs` after building the root server.
+
+REA is installed with the motion dependencies. Use `motion_rea_status`,
+`motion_rea_tools`, and `motion_rea_call` through this server. See the root
+REA integration guide for provider limits.
