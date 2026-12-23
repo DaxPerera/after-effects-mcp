@@ -1,3 +1,4 @@
+const { registerVideoReferenceTools } = require("./video-reference.cjs");
 const { registerReaTools } = require("./rea-client.cjs");
 const { registerDocsTools } = require("./docs-tools.cjs");
 const { registerReferenceTools } = require("./reference-tools.cjs");
@@ -59,6 +60,8 @@ server.registerTool("motion_scene_status", {
       return result({ id, status: "result_pending" });
     }
   }
+  if (await exists(id + ".bridge-running.jsx")) return result({ id, status: "started" });
+  if (await exists(id + ".bridge-pending.jsx")) return result({ id, status: "queued" });
   if (await exists(id + ".jsx")) return result({ id, status: "submitted" });
   if (await exists(id + ".started.json")) return result({ id, status: "started" });
   return result({ id, status: await exists(id + ".request.json") ? "queued" : "unknown" });
@@ -116,6 +119,7 @@ server.registerTool("motion_ae_set_expression", {
 });
 registerIconTools(server, folder);
 registerReferenceTools(server, folder);
+registerVideoReferenceTools(server, folder);
 registerReaTools(server);
 registerDocsTools(server);
 server.registerTool("motion_ae_preview_frame", {

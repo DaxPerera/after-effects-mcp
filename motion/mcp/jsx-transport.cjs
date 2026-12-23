@@ -1,38 +1,46 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
-const { spawn } = require("node:child_process");
 const { setTimeout: delay } = require("node:timers/promises");
 
 function scriptLiteral(value) {
-  return JSON.stringify(value).replace(/[^\x20-\x7e]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
+  return JSON.stringify(value).replace(/[^\x20-\x7e]/g, ch => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
 }
 
 async function runJsx(input, folder, templateName) {
-  const executable = process.env.AE_MOTION_AFTERFX || String.raw`C:\Program Files\Adobe\Adobe After Effects 2027\Support Files\AfterFX.exe`;
-  await fs.access(executable);
   await fs.mkdir(folder, {recursive:true});
+  const heartbeat = path.join(folder, ".motion-bridge-heartbeat");
+  let stat;
+  try { stat = await fs.stat(heartbeat); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  if (!stat || Date.now() - stat.mtimeMs > 5000) {
+    throw new Error("AE queue bridge is not running. Run mcp/motion-queue-bridge.jsx in After Effects and start the bridge for this queue.");
+  }
+  const entries = await fs.readdir(folder);
+  if (entries.some(name => name.endsWith(".bridge-running.jsx"))) {
+    throw new Error("An interrupted AE job needs review. Inspect the open project and move the running file out of the queue before restarting the bridge.");
+  }
   const id = randomUUID();
-  const scriptPath = path.join(folder, id + ".jsx");
+  const pending = path.join(folder, id + ".bridge-pending.jsx");
+  const temporary = path.join(folder, id + ".bridge-tmp");
   const receipt = path.join(folder, id + ".result.json");
   const template = await fs.readFile(path.join(__dirname, templateName), "utf8");
   const writer = await fs.readFile(path.join(__dirname, "write-receipt.jsx"), "utf8");
-  const source = "var scene = " + scriptLiteral(input) + ";\nvar receiptPath = " + scriptLiteral(receipt) + ";\n" + writer + "\n" + template;
-  await fs.writeFile(scriptPath, source, {flag:"wx"});
-  const child = spawn(executable, ["-r", scriptPath], {windowsHide:true, stdio:"ignore", detached:true});
-  await new Promise((resolve, reject) => { child.once("spawn", resolve); child.once("error", reject); });
-  child.unref();
+  const source = "(function () {\nif (new Date().getTime() > " + (Date.now() + 30000) +
+    ") throw new Error('MCP job expired before execution.');\nvar scene = " + scriptLiteral(input) +
+    ";\nvar receiptPath = " + scriptLiteral(receipt) + ";\n" + writer + "\n" + template + "\n})();";
+  await fs.writeFile(temporary, source, {flag:"wx"});
+  await fs.rename(temporary, pending);
   for (let i = 0; i < 40; i++) {
     await delay(250);
     try {
       const result = JSON.parse((await fs.readFile(receipt, "utf8")).replace(/^\uFEFF/, ""));
-      await fs.unlink(scriptPath).catch(() => {});
       return {id,...result};
     } catch (error) {
       if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
     }
   }
-  return {id,status:"submitted",message:"Waiting for an After Effects receipt. Check status before resubmitting."};
+  return {id,status:"submitted",message:"Waiting for the AE queue bridge. Check status before resubmitting."};
 }
 
 module.exports = {

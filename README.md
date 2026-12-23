@@ -1,16 +1,17 @@
 # After Effects MCP
 
-This fork combines the original After Effects bridge with an editable motion graphics MCP, Adobe help search, icon libraries and REA tools.
+This integration adds an editable motion graphics workflow to the original After Effects MCP. The original bridge remains available below.
 
 ## Quick setup
 
-Use Windows, After Effects and Node.js 24 with npm. From the repository root run
+Use Windows, After Effects and Node.js 24. From the repository root run
 
 ```powershell
 npm ci
+npm start
 ```
 
-The install script installs the motion dependencies and builds the server. Configure your MCP client with the absolute path to `build/index.js`.
+The install step builds the server and installs the motion dependencies. For an MCP client, configure `node` with the absolute path to `build/index.js` so the client can manage the stdio server.
 
 ```json
 {
@@ -23,26 +24,33 @@ The install script installs the motion dependencies and builds the server. Confi
 }
 ```
 
-Keep After Effects open and enable **Allow Scripts to Write Files and Access Network** in scripting preferences. Call `motion_ae_inspect` with `{"section":"project"}` to verify the connection. For direct scene creation use `motion_scene_submit` with `host: "jsx"`. Set `AE_MOTION_AFTERFX` to the full AfterFX.exe path if the default 2027 installation path differs. Save the project in After Effects when ready.
+## Start the motion bridge
 
-## Motion tools
+In After Effects, enable scripting file access in preferences. Choose **File → Scripts → Run Script File**, select `motion/mcp/motion-queue-bridge.jsx`, and click **Start**. Keep the panel open. The default queue is `motion/mcp/queue`. If you set `AE_MOTION_QUEUE`, select that same folder in the panel.
 
-The motion integration creates editable scenes, edits supported properties and expressions, applies effects, controls easing, imports supported icons as shapes and renders PNG previews. The same connection exposes REA tools on demand. Some REA methods require native providers.
+Call `motion_ae_inspect` with `{"section":"project"}` to verify the connection. Use `motion_scene_submit` with `host: "jsx"` for direct editable scene creation through the queue. These tools work on the open project and do not save it. Save your work in After Effects when ready.
 
-- [Motion MCP usage](motion/mcp/README.md)
-- [Effect guidance](motion/mcp/effects.md)
-- [REA integration](docs/rea-integration.md)
+The queue processes one job at a time. After an interruption, inspect the project for partial changes and move any `*.bridge-running.jsx` file out of the queue before restarting the bridge. Check job status before retrying.
 
-The original bridge and its setup instructions remain below. The motion JSX route needs no UXP panel. Live operations target the open project and do not open or save projects.
+## Motion workflow improvements
 
-## Checks
+- Create editable scenes, inspect compositions and installed effects, edit supported properties and keyframes, and apply expressions with validation.
+- Use smooth and hold easing, import supported icons as native shapes, and render PNG previews.
+- Search 74 curated effect notes with `motion_effects_search` and Adobe help headings with `motion_docs_search`. Confirm installed match names with the live inspector.
+- Download authorized YouTube or Vimeo references with `motion_video_reference`. Review timestamped frames, scene cuts and approximate color and motion measurements with `motion_video_reference_review`. This requires yt-dlp, FFmpeg and ffprobe. A vision-capable agent plans the recreation.
+- Access bundled REA tools through the same MCP connection. Some REA analysis methods require additional native providers.
+
+See [motion tool documentation](motion/mcp/README.md), [effect guidance](motion/mcp/effects.md) and [REA integration](docs/rea-integration.md) for details. The optional UXP queue supports scene requests separately.
+
+## Verification
 
 ```powershell
-node --test motion/tests/icons.test.cjs motion/tests/reference.test.cjs
+node --test motion/tests/icons.test.cjs motion/tests/reference.test.cjs motion/tests/bridge-and-guides.test.cjs motion/tests/video-reference.test.cjs
 node motion/tests/queue-integration.cjs motion
+node motion/tests/video-reference-media-check.cjs
 ```
 
-Keep the `motion` directory alongside `build`. Live tests require After Effects and may change the open project.
+The media check requires FFmpeg and uses a simulated download. Live AE edits require a test project and can change it. Keep the `motion` directory alongside `build`.
 
 ---
 # 🎬 After Effects MCP Server
