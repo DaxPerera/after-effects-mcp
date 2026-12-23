@@ -1,6 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { execSync } from "child_process";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -19,8 +18,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Define paths
-const SCRIPTS_DIR = path.join(__dirname, "scripts");
-const TEMP_DIR = path.join(__dirname, "temp");
 
 // Get the correct directory for AE bridge files
 // Use ~/Documents/ae-mcp-bridge for reliable cross-process access
@@ -955,8 +952,6 @@ registerMotionTools(server);
 // Start the MCP server
 async function main() {
   console.error("After Effects MCP Server starting...");
-  console.error(`Scripts directory: ${SCRIPTS_DIR}`);
-  console.error(`Temp directory: ${TEMP_DIR}`);
   
   const transport = new StdioServerTransport();
   await server.connect(transport);

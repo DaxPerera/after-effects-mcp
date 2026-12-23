@@ -1,6 +1,6 @@
 # MCP usage
 
-Install dependencies from this directory with `npm ci`. Configure your MCP client to launch `node` with the absolute path to `server.cjs`. See the [repository README](../../README.md) for configuration.
+Install dependencies with `npm ci` from the repository root. Configure your MCP client to launch `node` with the absolute path to `build/index.js`. See the [repository README](../../README.md) for configuration.
 
 ## Start the AE queue bridge
 
@@ -38,7 +38,7 @@ The bridge does not open or save projects.
 
 The checked-in Adobe help index stores titles, headings and links. Refresh it from the repository root with `python -m pip install -r scripts/requirements-docs.txt` followed by `python scripts/scrape-adobe-ae-docs.py`.
 
-Run `node --test tests/bridge-and-guides.test.cjs tests/video-reference.test.cjs` from the repository root for bridge and guide checks. These tests do not edit After Effects.
+Run `node --test motion/tests/bridge-and-guides.test.cjs motion/tests/video-reference.test.cjs` from the repository root for bridge and guide checks. These tests do not edit After Effects.
 
 ## Video references
 
