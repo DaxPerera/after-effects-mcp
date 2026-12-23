@@ -1,0 +1,1 @@
+{"name":"after-effects-motion-mcp","version":"0.1.0","private":true,"dependencies":{"@iconify-json/lucide":"1.2.165","@iconify-json/ph":"1.2.2","@iconify-json/tabler":"1.2.50","@iconify/utils":"3.1.8","@modelcontextprotocol/sdk":"^1.29.0","better-icons":"1.0.4","fast-xml-parser":"5.12.1","node":"24.22.1","pngjs":"7.0.0","rea-agents":"7.2.0","svgpath":"2.7.2","zod":"4.6.7"}}

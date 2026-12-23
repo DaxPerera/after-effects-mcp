@@ -8,12 +8,12 @@
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=build/index.js --packages=external && copyfiles -u 1 \"src/scripts/**/*\" build",
     "start": "node build/index.js",
     "install-bridge": "node install-bridge.js",
-    "postinstall": "npm run build"
+    "postinstall": "node scripts/install-motion.cjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.28.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "node-fetch": "^3.3.2",
-    "zod": "^3.22.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20.17.30",
